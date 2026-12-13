@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RESET IN WORDS — 3-Style Carousel Studio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap"
+    rel="stylesheet"
+    crossorigin="anonymous"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="workspace">
+    <!-- Top Studio Bar -->
+    <header class="workspace-header">
+      <div class="workspace-brand">
+        <span class="workspace-brand-mark">RESET IN WORDS</span>
+        <span class="workspace-divider"></span>
+        <span class="workspace-subtitle">3-Style Carousel Studio · 1080 × 1350</span>
+      </div>
+
+      <div class="workspace-actions">
+        <button id="btn-reset" class="btn btn-ghost" type="button">
+          Reset Preview
+        </button>
+        <button id="btn-export-current" class="btn btn-secondary" type="button">
+          Export Current Slide (PNG)
+        </button>
+        <button id="btn-export-zip" class="btn btn-primary" type="button">
+          Export All Slides (ZIP)
+        </button>
+      </div>
+    </header>
+
+    <!-- Workspace Body -->
+    <div class="workspace-body">
+      <aside class="script-panel">
+        <!-- Style Selector (3 Styles) -->
+        <div class="panel-section">
+          <div class="script-panel-header">
+            <h2>1. Choose Style</h2>
+            <span id="active-style-label" class="style-pill-label">Ivory Editorial</span>
+          </div>
+          <div class="style-selector" id="style-selector" role="radiogroup" aria-label="Carousel visual style">
+            <!-- Style cards rendered by app.js -->
+          </div>
+        </div>
+
+        <!-- Script Input -->
+        <div class="panel-section panel-section--grow">
+          <div class="script-panel-header">
+            <h2>2. Paste Your Script</h2>
+            <button id="btn-load-example" class="btn-link" type="button">Load Example</button>
+          </div>
+
+          <p class="script-hint">
+            Separate slides with a blank line. Line 1 becomes the headline; Line 2 becomes body text.
+          </p>
+
+          <textarea
+            id="script-input"
+            class="script-textarea"
+            spellcheck="true"
+            placeholder="Paste your carousel script here..."
+          ></textarea>
+
+          <button id="btn-generate" class="btn btn-primary btn-full" type="button">
+            Generate Slides
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Preview Stage -->
+      <main class="workspace-main">
+        <section class="preview-area">
+          <button id="btn-prev" class="nav-arrow" type="button" aria-label="Previous slide">
+            &#8592;
+          </button>
+
+          <div class="preview-viewport" id="preview-viewport">
+            <div class="preview-frame-shell" id="preview-frame-shell">
+              <div id="preview-mount"></div>
+            </div>
+          </div>
+
+          <button id="btn-next" class="nav-arrow" type="button" aria-label="Next slide">
+            &#8594;
+          </button>
+        </section>
+
+        <div class="slide-meta-bar">
+          <div class="slide-meta-left">
+            <span id="current-slide-badge" class="slide-badge">01 / 07</span>
+            <span id="current-slide-title" class="slide-meta-title">Slide 01</span>
+          </div>
+          <div id="export-status" class="export-status" aria-live="polite">
+            Ready · 1080 × 1350 PNG
+          </div>
+        </div>
+
+        <nav class="thumbnail-strip" id="thumbnail-strip" aria-label="Carousel slides"></nav>
+      </main>
+    </div>
+  </div>
+
+  <!-- Dedicated Unscaled 1080x1350 Off-Screen Export Stage -->
+  <div id="export-stage" class="export-stage" aria-hidden="true"></div>
+</body>
+</html>
