@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RESET IN WORDS — 3-Style Carousel Studio</title>
+  <title>RESET IN WORDS — 25-Style Carousel Studio</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
     crossorigin="anonymous"
   />
@@ -26,7 +26,7 @@
       <div class="workspace-brand">
         <span class="workspace-brand-mark">RESET IN WORDS</span>
         <span class="workspace-divider"></span>
-        <span class="workspace-subtitle">3-Style Carousel Studio · 1080 × 1350</span>
+        <span class="workspace-subtitle">25-Style Carousel Studio · 1080 × 1350 (4:5)</span>
       </div>
 
       <div class="workspace-actions">
@@ -44,34 +44,54 @@
 
     <!-- Workspace Body -->
     <div class="workspace-body">
+      <!-- Left Control Panel -->
       <aside class="script-panel">
-        <!-- Style Selector (3 Styles) -->
+        <!-- Style Selector with Mode Filter Tabs -->
         <div class="panel-section">
           <div class="script-panel-header">
-            <h2>1. Choose Style</h2>
-            <span id="active-style-label" class="style-pill-label">Ivory Editorial</span>
+            <h2>1. Choose Style (25 Options)</h2>
+            <span id="active-style-label" class="style-pill-label">Sage Botanical</span>
           </div>
-          <div class="style-selector" id="style-selector" role="radiogroup" aria-label="Carousel visual style">
-            <!-- Style cards rendered by app.js -->
+
+          <div class="filter-tabs" id="filter-tabs" role="tablist">
+            <button type="button" class="filter-tab is-active" data-filter="all">All (25)</button>
+            <button type="button" class="filter-tab" data-filter="light">Light (10)</button>
+            <button type="button" class="filter-tab" data-filter="dark">Dark (10)</button>
+            <button type="button" class="filter-tab" data-filter="gradient">Gradient (5)</button>
           </div>
+
+          <div class="style-selector" id="style-selector"></div>
         </div>
 
         <!-- Script Input -->
         <div class="panel-section panel-section--grow">
           <div class="script-panel-header">
-            <h2>2. Paste Your Script</h2>
-            <button id="btn-load-example" class="btn-link" type="button">Load Example</button>
+            <h2>2. Paste Carousel Script</h2>
+            <div class="header-links">
+              <button id="btn-clear" class="btn-link btn-link--muted" type="button">Clear</button>
+              <button id="btn-load-example" class="btn-link" type="button">Load Example</button>
+            </div>
           </div>
-
-          <p class="script-hint">
-            Separate slides with a blank line. Line 1 becomes the headline; Line 2 becomes body text.
-          </p>
 
           <textarea
             id="script-input"
             class="script-textarea"
             spellcheck="true"
-            placeholder="Paste your carousel script here..."
+            placeholder="HOW TO FORMAT YOUR CAROUSEL SCRIPT:
+Separate each slide with a blank line.
+Line 1 = Slide Headline | Line 2 = Supporting Text
+
+EXAMPLE:
+R.E.S.E.T. — what it actually means
+Reset your mind, in words.
+
+R — Restore your energy before you spend it.
+Quiet replenishment is how you begin the day whole.
+
+E — Energy is a resource, not a mood.
+Spend your capacity on what actually matters.
+
+CTA: Save this. Follow @resetinwords for a daily reset."
           ></textarea>
 
           <button id="btn-generate" class="btn btn-primary btn-full" type="button">
@@ -80,7 +100,7 @@
         </div>
       </aside>
 
-      <!-- Main Preview Stage -->
+      <!-- Right Preview Stage -->
       <main class="workspace-main">
         <section class="preview-area">
           <button id="btn-prev" class="nav-arrow" type="button" aria-label="Previous slide">
@@ -101,7 +121,7 @@
         <div class="slide-meta-bar">
           <div class="slide-meta-left">
             <span id="current-slide-badge" class="slide-badge">01 / 07</span>
-            <span id="current-slide-title" class="slide-meta-title">Slide 01</span>
+            <span id="current-slide-title" class="slide-meta-title">Cover</span>
           </div>
           <div id="export-status" class="export-status" aria-live="polite">
             Ready · 1080 × 1350 PNG
